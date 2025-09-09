@@ -1,26 +1,20 @@
-FROM python:3.11 as build
+FROM python:3.11-slim
 
 WORKDIR /app
 
-ENV PYTHONPATH=/app
+# Instalar dependencias del sistema (si usas Chromium, puedes dejar esta sección)
+RUN apt-get update && apt-get install -y \
+    chromium chromium-driver \
+    && rm -rf /var/lib/apt/lists/*
 
-# Install Poetry
-RUN curl -sSL https://install.python-poetry.org | POETRY_HOME=/opt/poetry python && \
-    cd /usr/local/bin && \
-    ln -s /opt/poetry/bin/poetry && \
-    poetry config virtualenvs.create false
+# Copiar requirements.txt e instalar dependencias
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
-# Install Chromium for web loader
-# Can disable this if you don't use the web loader to reduce the image size
-RUN apt update && apt install -y chromium chromium-driver
-
-# Install dependencies
-COPY ./pyproject.toml ./poetry.lock* /app/
-RUN poetry install --no-root --no-cache --only main
-
-# ====================================
-FROM build as release
-
+# Copiar el resto del código
 COPY . .
 
-CMD ["python", "main.py"]
+ENV APP_HOST=0.0.0.0
+ENV APP_PORT=8000
+
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
