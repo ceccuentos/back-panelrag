@@ -105,8 +105,8 @@ async def chat(
         logger.info("Creating query engine with filters", filters.dict())
 
         #tracemalloc.start()
-        #chat_engine = get_chat_engine2(query=last_message_content, messages=messages, filters=filters)
-        chat_engine = get_chat_engine_hybrid(query=last_message_content, messages=messages, filters=filters)
+        chat_engine = get_chat_engine()
+        #chat_engine = get_chat_engine_hybrid(query=last_message_content, messages=messages, filters=filters)
 
         # Toma un snapshot
         #snapshot = tracemalloc.take_snapshot()

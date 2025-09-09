@@ -441,10 +441,10 @@ def get_chat_engine_hybrid(query : str = "", messages: list = [], filters=None) 
     gc.collect()  # Liberar memoria de manera explícita
     # **
 
-    retriever_summary = get_index_summary("QDRANT_COLLECTION_SUMMARY")
+    #retriever_summary = get_index_summary("QDRANT_COLLECTION_SUMMARY")
 
-    if retriever_summary is not None:
-        retriever_summary = retriever_summary.as_query_engine(similarity_top_k=int(top_k))
+    #if retriever_summary is not None:
+    #    retriever_summary = retriever_summary.as_query_engine(similarity_top_k=int(top_k))
 
     # vector_store_info = VectorStoreInfo(
     #     content_info="Discrepancias",
@@ -477,7 +477,8 @@ def get_chat_engine_hybrid(query : str = "", messages: list = [], filters=None) 
     #     print (f"filtros aplicados: {filters_}")
 
     retriever = QueryFusionRetriever(
-        [retriever_chunk_recursivo, retriever_summary],
+        #[retriever_chunk_recursivo, retriever_summary],
+        [retriever_chunk_recursivo],
         retriever_weights=[0.6, 0.4],
         similarity_top_k=10,
         num_queries=3,  # set this to 1 to disable query generation
